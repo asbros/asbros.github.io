@@ -1,117 +1,1009 @@
 <!DOCTYPE html>
-<html>
+<html lang="en" data-theme="dark">
 <head>
- <title>AS BROTHERS</title>
- <meta name="google-site-verification" content="vQcQ3GsGAO7cziN8ruHSFlnArJd_rKbc0dS1SqT8IrE" />
- <meta charset='UTF-8' />
- <meta content='width=device-width, user-scalable=no' name='viewport' />
- <meta content='AS BROTHERS' property='og:site_name' />
- <meta content='AS BROTHERS' property='og:title' />
- <meta content='AS BROTHERS' name='title' />
- <meta content='website' property='og:type' />
- <meta content='We are a brotherly partnership of web designers and developers, dedicated to crafting elegant, functional digital experiences. Explore our portfolio of completed works.' property='og:description' />
- <meta content='We are a brotherly partnership of web designers and developers, dedicated to crafting elegant, functional digital experiences. Explore our portfolio of completed works.' name='description' />
- <meta content='AS BROTHERS, ASBROS, asbros, as brothers, asbros github, asbrothers github, asbros github.io, anshul & shubham, anshul, shubham, asbros website, ascodeeditor, rtugames, rtutools, as chat, as music, as youtube, ascineplex, as cineplex' name='keywords' />
- <meta content='https://asbros.github.io/' property='og:url' />
- <link href='https://asbros.github.io/' rel='canonical' />
- <!-- https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg0IHMqt-HsRNAhzVZQWjaIY26khpRQkZ1Zz_t-c0vbZimI0-phhWOuUgB8dAeuoz-n0FFfVnIaMYJGXiMSGB6K7BbTjKLNLaT1id46r9CFTAuJMR8op3KgHoKlD8jVXuAOY54utK32kadGEiOnZGJibFHZX_Q-7b3p-d6SvLWsDCfrYZAQ3yK8S4RNuJc/s320/Untitled%20design.png -->
- <meta content='https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTn_srWSHiwJue3vu3Hbfv4u_YM3f9d7JxLrC5zYUf_6a0JJUgNEbw6dz5R&s=10' property='og:image' />
- <link href='https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTn_srWSHiwJue3vu3Hbfv4u_YM3f9d7JxLrC5zYUf_6a0JJUgNEbw6dz5R&s=10' rel='shortcut icon' type='image/vnd.microsoft.icon' />
- <link href='https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTn_srWSHiwJue3vu3Hbfv4u_YM3f9d7JxLrC5zYUf_6a0JJUgNEbw6dz5R&s=10' rel='apple-touch-icon' />
- <link href='https://asbros.github.io/css/main.css' rel='stylesheet' />
- <script async defer src="https://beampipe.io/js/tracker.js" data-beampipe-domain="asbros.github.io"></script>
- <meta name="mobile-web-app-capable" content="yes">
- <meta name="apple-mobile-web-app-capable" content="yes">
- <link rel="manifest" href="https://asbros.github.io/as.webmanifest">
- <style type='text/css'>
-  body{margin:0; padding:0;font-family: 'Quicksand';background: rgba(22,26,29,0.8);user-select: none;}
-  #projects{
-    width: 100%;
-    overflow: hidden;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Prevent theme flash before first paint -->
+  <script>
+    try {
+      const savedTheme = localStorage.getItem("asbros-theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    } catch {}
+  </script>
+
+  <!-- Primary SEO -->
+  <title>AS BROTHERS — Web Apps, Tools &amp; Projects by Anshul &amp; Shubham</title>
+  <meta name="title" content="AS BROTHERS — Web Apps, Tools &amp; Projects by Anshul &amp; Shubham" />
+  <meta name="description" content="AS BROTHERS (Anshul &amp; Shubham) is a brotherly web design and development duo building fast web apps, developer tools, games, and digital experiences." />
+  <meta name="keywords" content="AS BROTHERS, ASBROS, asbros, as brothers, asbros github, asbrothers github, asbros github.io, anshul &amp; shubham, anshul, shubham, asbros website, ascodeeditor, rtugames, rtutools, as chat, as music, ascineplex, as cineplex, popup js, responsinator" />
+  <meta name="author" content="Anshul &amp; Shubham (AS BROTHERS)" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="google-site-verification" content="vQcQ3GsGAO7cziN8ruHSFlnArJd_rKbc0dS1SqT8IrE" />
+  <link rel="canonical" href="https://asbros.github.io/" />
+
+  <!-- Theme & PWA -->
+  <meta name="theme-color" content="#090b10" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="AS BROTHERS" />
+  <link rel="manifest" href="https://asbros.github.io/as.webmanifest" />
+
+  <!-- Icons (crisp inline SVG favicon + fallback icon; swap og:image below to a 1200x630 /assets/og-image.png when ready) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f43f5e'/%3E%3Cstop offset='100%25' stop-color='%23be123c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='32' fill='url(%23g)'/%3E%3Ctext x='32' y='41' text-anchor='middle' fill='%23fff' font-family='system-ui,sans-serif' font-size='26' font-weight='800'%3EAS%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTn_srWSHiwJue3vu3Hbfv4u_YM3f9d7JxLrC5zYUf_6a0JJUgNEbw6dz5R&amp;s=10" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:site_name" content="AS BROTHERS" />
+  <meta property="og:url" content="https://asbros.github.io/" />
+  <meta property="og:title" content="AS BROTHERS — Web Apps, Tools &amp; Projects by Anshul &amp; Shubham" />
+  <meta property="og:description" content="Explore web apps, creative utilities, games, and developer tools crafted by Anshul &amp; Shubham." />
+  <meta property="og:image" content="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTn_srWSHiwJue3vu3Hbfv4u_YM3f9d7JxLrC5zYUf_6a0JJUgNEbw6dz5R&amp;s=10" />
+  <meta property="og:image:alt" content="AS BROTHERS Logo" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://asbros.github.io/" />
+  <meta name="twitter:title" content="AS BROTHERS — Web Apps, Tools &amp; Projects" />
+  <meta name="twitter:description" content="Explore web apps, creative utilities, games, and developer tools crafted by Anshul &amp; Shubham." />
+  <meta name="twitter:image" content="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTn_srWSHiwJue3vu3Hbfv4u_YM3f9d7JxLrC5zYUf_6a0JJUgNEbw6dz5R&amp;s=10" />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://asbros.github.io/#website",
+        "url": "https://asbros.github.io/",
+        "name": "AS BROTHERS",
+        "description": "Brotherly partnership of web designers and developers crafting web apps, tools, and digital experiences.",
+        "publisher": { "@id": "https://asbros.github.io/#organization" }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://asbros.github.io/#organization",
+        "name": "AS BROTHERS",
+        "url": "https://asbros.github.io/",
+        "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTn_srWSHiwJue3vu3Hbfv4u_YM3f9d7JxLrC5zYUf_6a0JJUgNEbw6dz5R&s=10",
+        "founder": [
+          {
+            "@type": "Person",
+            "name": "Anshul",
+            "url": "https://anshul-web.blogspot.com/"
+          },
+          {
+            "@type": "Person",
+            "name": "Shubham",
+            "url": "https://shubham-web.blogspot.com/"
+          }
+        ]
+      }
+    ]
   }
-  .project{
-    min-width: 270px;
-    margin: 20px;
-    font-weight: bold;
-  }
-  .project img{
-    height: 120px;
-    width: 120px;
-    border-radius: 50%;
-  }
-  .project p{
-    font-size: 25px;
-  }
-  .project a{
-    width: 100px;
-    padding: 12px 22px;
-    border-radius: 5px;
-    text-decoration: none;
-  }
- </style>
+  </script>
+
+  <!-- Performance Preconnects & Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Analytics -->
+  <script async defer src="https://beampipe.io/js/tracker.js" data-beampipe-domain="asbros.github.io"></script>
+
+  <style>
+    :root {
+      --bg: #090b10;
+      --bg-elev: #11151f;
+      --bg-card: rgba(19, 24, 36, 0.72);
+      --bg-card-hover: rgba(25, 31, 46, 0.94);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --border-accent: rgba(244, 63, 94, 0.45);
+      --text: #f8fafc;
+      --text-soft: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #f43f5e;
+      --accent-2: #fb7185;
+      --accent-glow: rgba(244, 63, 94, 0.16);
+      --grid-dot: rgba(255, 255, 255, 0.06);
+      --icon-surface: rgba(255, 255, 255, 0.94);
+      --shadow-card: 0 12px 30px -14px rgba(0, 0, 0, 0.65);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --max-w: 1080px;
+    }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --bg-elev: #ffffff;
+      --bg-card: rgba(255, 255, 255, 0.88);
+      --bg-card-hover: #ffffff;
+      --border: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.14);
+      --border-accent: rgba(225, 29, 72, 0.4);
+      --text: #0f172a;
+      --text-soft: #475569;
+      --text-muted: #64748b;
+      --accent: #e11d48;
+      --accent-2: #f43f5e;
+      --accent-glow: rgba(225, 29, 72, 0.1);
+      --grid-dot: rgba(15, 23, 42, 0.07);
+      --icon-surface: #f1f5f9;
+      --shadow-card: 0 12px 28px -14px rgba(15, 23, 42, 0.12);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Ambient studio backdrop (pure CSS, 0 KB assets) */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(760px 380px at 50% -6%, var(--accent-glow), transparent 70%),
+        radial-gradient(480px 300px at 88% 12%, rgba(99, 102, 241, 0.08), transparent 70%),
+        radial-gradient(var(--grid-dot) 1px, transparent 1px);
+      background-size: auto, auto, 26px 26px;
+      mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Skip link for accessibility */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 10px;
+      padding: 10px 14px;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 8px;
+      font-weight: 600;
+      z-index: 100;
+    }
+    .skip-link:focus { left: 12px; }
+
+    /* Floating Glass Navbar */
+    .nav-wrap {
+      position: sticky;
+      top: 14px;
+      z-index: 30;
+      padding: 0 16px;
+      margin-top: 14px;
+    }
+
+    header {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      height: 60px;
+      padding: 0 14px 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--bg-elev) 78%, transparent);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 30px -16px rgba(0, 0, 0, 0.45);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 0.96rem;
+      letter-spacing: 0.03em;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #be123c);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0;
+      box-shadow: 0 4px 14px rgba(244, 63, 94, 0.35);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-soft);
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: color 0.16s ease;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar-stack {
+      display: flex;
+      align-items: center;
+    }
+
+    .avatar-stack a {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--bg-elev);
+      display: block;
+      margin-left: -8px;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .avatar-stack a:first-child { margin-left: 0; }
+    .avatar-stack a:hover {
+      transform: translateY(-2px) scale(1.06);
+      border-color: var(--accent);
+      z-index: 2;
+    }
+
+    .avatar-stack img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-accent);
+      transform: rotate(10deg);
+    }
+
+    .icon-btn svg { width: 17px; height: 17px; }
+
+    /* Hero */
+    .hero {
+      padding: 78px 0 54px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6.2vw, 4.1rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(120deg, var(--accent) 10%, var(--accent-2) 60%, #fb923c 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-lead {
+      max-width: 580px;
+      margin: 0 auto 30px;
+      font-size: clamp(0.98rem, 2vw, 1.1rem);
+      color: var(--text-soft);
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #e11d48);
+      color: #fff;
+      box-shadow: 0 10px 24px -10px rgba(244, 63, 94, 0.65);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px -10px rgba(244, 63, 94, 0.8);
+    }
+
+    .btn-ghost {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+
+    /* Section chrome */
+    section { padding: 36px 0 54px; }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+
+    .section-kicker {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.4rem, 3vw, 1.75rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill-count {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-glow);
+      color: var(--accent);
+    }
+
+    /* Search box */
+    .search-box {
+      position: relative;
+      width: 100%;
+      max-width: 280px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 38px 10px 38px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-glow);
+    }
+
+    .kbd-hint {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1px 6px;
+      pointer-events: none;
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(238px, 1fr));
+      gap: 18px;
+    }
+
+    .project-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 22px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: inherit;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.2s ease,
+                  background-color 0.2s ease;
+      animation: fadeUp 0.4s ease both;
+    }
+
+    .project-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      opacity: 0;
+      transition: opacity 0.22s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-accent);
+      background: var(--bg-card-hover);
+    }
+
+    .project-card:hover::before { opacity: 1; }
+
+    .project-card:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .icon-frame {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background: var(--icon-surface);
+      padding: 9px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+    }
+
+    .icon-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .icon-fallback {
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--accent);
+    }
+
+    .ext-arrow {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      color: var(--text-soft);
+      transition: transform 0.2s ease, color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .project-card:hover .ext-arrow {
+      color: #fff;
+      background: var(--accent);
+      border-color: var(--accent);
+      transform: translate(2px, -2px);
+    }
+
+    .project-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 6px;
+    }
+
+    .project-about {
+      font-size: 0.85rem;
+      color: var(--text-soft);
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .card-foot {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .card-foot .open-label {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Skeleton Loader */
+    .skeleton {
+      height: 188px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: linear-gradient(
+        110deg,
+        var(--bg-card) 30%,
+        color-mix(in srgb, var(--bg-card) 75%, var(--text-muted) 14%) 50%,
+        var(--bg-card) 70%
+      );
+      background-size: 200% 100%;
+      animation: shimmer 1.35s linear infinite;
+    }
+
+    /* Status / Empty / Error Box */
+    .state-box {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 44px 20px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-card);
+      border: 1px dashed var(--border-strong);
+      color: var(--text-soft);
+    }
+
+    .state-box p { margin-bottom: 14px; }
+
+    .retry-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    /* Creators Section */
+    .creators-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .creator-card {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 20px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: inherit;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .creator-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-accent);
+      background: var(--bg-card-hover);
+    }
+
+    .creator-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      object-fit: cover;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--accent), #fb923c);
+      flex-shrink: 0;
+    }
+
+    .creator-meta { flex: 1; min-width: 0; }
+    .creator-meta h3 { font-size: 1.08rem; font-weight: 800; }
+    .creator-meta p { font-size: 0.85rem; color: var(--text-soft); margin: 2px 0 6px; }
+    .creator-host {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 24px;
+      padding: 28px 0 42px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .footer-links a {
+      color: var(--text-soft);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.16s ease;
+    }
+
+    .footer-links a:hover { color: var(--accent); }
+
+    @keyframes shimmer {
+      to { background-position: -200% 0; }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links, .kbd-hint { display: none; }
+      .hero { padding: 54px 0 36px; }
+      .search-box { max-width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
 </head>
-
 <body>
- <div class="main">
-  <div class='white pad-10 shadow bg-black' style='display: flex;align-items: center;height:38px;border-bottom: 1px solid #eee;'>
-   <span class='josefin-font f-20' style='flex: 1;margin-left: 3px;margin-top: 2px;font-weight: bold;'>AS BROTHERS</span>
-   <a href="https://anshul-web.blogspot.com/" target="_blank" style="text-decoration: none;margin-right: 5px"><img style="height: 36px;width: 36px;border-radius: 50%;border: 0px solid #eee;" src="https://i.imgur.com/xlkY3OT.jpg" /></a>
-   <a href="https://shubham-web.blogspot.com/" target="_blank" style="text-decoration: none;margin-right: 5px"><img style="height: 36px;width: 36px;border-radius: 50%;border: 0px solid #eee;" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhbB146jZ-CesD72jaTYnP1RsQx7Q7ge_uUtcrvqsE4FNydKTHZVkabIwi_roojjww1MBeAzelGgyrk3gnwhbiv_WS3oGb4bUS7htZE0Xm993oxH2SM2YT4O-s8Sb4EuTvyM4ifO-e0UNoX9tr7XLEe7idBBh1wH8EmyKk30gKDzz4o7xwlsQ2i3gJcrnk/s320/1766657233233~2.jpg" /></a>
-   <!-- <button class='s-40 ripple circle btn right' style='background:transparent;display: flex;align-items: center;' onclick="abt()"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 26 26" stroke-width="1.5" stroke="#fff" class="w-6 h-6">
-     <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
-    </svg> </button> -->
+  <a class="skip-link" href="#projects">Skip to projects</a>
+  <div class="backdrop" aria-hidden="true"></div>
 
-  </div>
-  <div class="bgimg" style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxjIbCNjXX-0t96PsTkzobat8Ujx-bHpTiHw&amp;usqp=CAU'); background-size: cover; background-repeat: no-repeat; background-position:center;height: 300px;display: flex;justify-content: center;align-items: center;">
-   <div class="white josefin-font">
-    <h1>AS BROTHERS</h1>
-    <hr>
-    <h3 class="white josefin-font">Anshul & Shubham</h3>
-   </div>
-  </div>
-  <div class="josefin-font white">
-   <h1 style="text-align: center;">Our Projects</h1>
-   <div id="projects"></div>
-  </div>
- </div>
+  <div class="nav-wrap">
+    <header>
+      <a class="brand" href="#" aria-label="AS BROTHERS Home">
+        <span class="brand-mark">AS</span>
+        <span>BROTHERS</span>
+      </a>
 
- <script>
-  function main(){
-  fetch("https://asbros.github.io/index.json")
-  .then(r => r.json())
-  .then((x) => {
-   var ps = x;
-   
-   ps.forEach((p,n) => {
-    var cont = document.createElement("div");
-    var cent = document.createElement("center");
-    var image = document.createElement("img");
-    var name = document.createElement("p");
-    var about = document.createElement("div");
-    var url = document.createElement("a");
-    cont.setAttribute("class","project shadow alert-red pad-15 jost-font radius-10");
-    image.src = p.image;
-    name.innerText = p.name;
-    name.setAttribute("class","josefin-font");
-    about.innerText = p.about;
-    url.href = p.url;
-    url.innerText = "View";
-    url.target = "_blank";
-    url.setAttribute("class","bg-red btn white f-16 shadow margin-5 josefin-font radius-5");
-    cont.appendChild(cent);
-    cent.appendChild(image);
-    cent.appendChild(name);
-    cent.appendChild(about);
-    cent.appendChild(url);
-    document.querySelector("#projects").appendChild(cont);
-   });
-  })
-  .catch(e => alert(e));
-  }
-  main();
- </script>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#projects">Projects</a>
+        <a href="#creators">Creators</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="avatar-stack" aria-label="Developer profiles">
+          <a href="https://anshul-web.blogspot.com/" target="_blank" rel="noopener noreferrer" title="Anshul">
+            <img src="https://i.imgur.com/xlkY3OT.jpg" alt="Anshul" width="34" height="34" />
+          </a>
+          <a href="https://shubham-web.blogspot.com/" target="_blank" rel="noopener noreferrer" title="Shubham">
+            <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhbB146jZ-CesD72jaTYnP1RsQx7Q7ge_uUtcrvqsE4FNydKTHZVkabIwi_roojjww1MBeAzelGgyrk3gnwhbiv_WS3oGb4bUS7htZE0Xm993oxH2SM2YT4O-s8Sb4EuTvyM4ifO-e0UNoX9tr7XLEe7idBBh1wH8EmyKk30gKDzz4o7xwlsQ2i3gJcrnk/s320/1766657233233~2.jpg" alt="Shubham" width="34" height="34" />
+          </a>
+        </div>
+
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
+          <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+  </div>
+
+  <main class="container">
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">AS <span>BROTHERS</span></h1>
+      <p class="hero-lead">
+        A brotherly partnership of web designers and developers crafting fast, functional web apps, creative tools, and digital experiences.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#projects">Explore Projects &darr;</a>
+        <a class="btn btn-ghost" href="#creators">Meet the Creators</a>
+      </div>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-heading">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Portfolio</div>
+          <h2 id="projects-heading">
+            Our Projects
+            <span class="pill-count" id="project-count" aria-live="polite">—</span>
+          </h2>
+        </div>
+
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input
+            type="search"
+            id="search"
+            class="search-input"
+            placeholder="Filter projects..."
+            aria-label="Filter projects"
+            autocomplete="off"
+          />
+          <span class="kbd-hint" aria-hidden="true">/</span>
+        </div>
+      </div>
+
+      <div id="projects-grid" class="projects-grid" aria-busy="true">
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+      </div>
+    </section>
+
+    <section id="creators" aria-labelledby="creators-heading">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">The Duo</div>
+          <h2 id="creators-heading">Built by Brothers</h2>
+        </div>
+      </div>
+
+      <div class="creators-grid">
+        <a class="creator-card" href="https://anshul-web.blogspot.com/" target="_blank" rel="noopener noreferrer">
+          <img class="creator-avatar" src="https://i.imgur.com/xlkY3OT.jpg" alt="Anshul" loading="lazy" width="68" height="68" />
+          <div class="creator-meta">
+            <h3>Anshul</h3>
+            <p>Co-Creator · Web Designer &amp; Developer</p>
+            <span class="creator-host">anshul-web.blogspot.com &nearr;</span>
+          </div>
+        </a>
+
+        <a class="creator-card" href="https://shubham-web.blogspot.com/" target="_blank" rel="noopener noreferrer">
+          <img class="creator-avatar" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhbB146jZ-CesD72jaTYnP1RsQx7Q7ge_uUtcrvqsE4FNydKTHZVkabIwi_roojjww1MBeAzelGgyrk3gnwhbiv_WS3oGb4bUS7htZE0Xm993oxH2SM2YT4O-s8Sb4EuTvyM4ifO-e0UNoX9tr7XLEe7idBBh1wH8EmyKk30gKDzz4o7xwlsQ2i3gJcrnk/s320/1766657233233~2.jpg" alt="Shubham" loading="lazy" width="68" height="68" />
+          <div class="creator-meta">
+            <h3>Shubham</h3>
+            <p>Co-Creator · Web Designer &amp; Developer</p>
+            <span class="creator-host">shubham-web.blogspot.com &nearr;</span>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; <span id="year"></span> AS BROTHERS — Anshul &amp; Shubham.</span>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="#projects">Projects</a>
+        <a href="https://anshul-web.blogspot.com/" target="_blank" rel="noopener noreferrer">Anshul</a>
+        <a href="https://shubham-web.blogspot.com/" target="_blank" rel="noopener noreferrer">Shubham</a>
+        <a href="#">Top &uarr;</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    const DATA_URL = "https://asbros.github.io/index.json";
+    const grid = document.getElementById("projects-grid");
+    const countEl = document.getElementById("project-count");
+    const searchInput = document.getElementById("search");
+    let projects = [];
+
+    const esc = (str) =>
+      String(str ?? "").replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+
+    const getHost = (url) => {
+      try {
+        return new URL(url).hostname.replace(/^www\./, "");
+      } catch {
+        return "Web App";
+      }
+    };
+
+    // Quote-safe image fallback via capturing error listener
+    grid.addEventListener("error", (e) => {
+      const img = e.target;
+      if (img.tagName !== "IMG") return;
+      const fallback = document.createElement("span");
+      fallback.className = "icon-fallback";
+      fallback.textContent = img.dataset.initial || "?";
+      img.replaceWith(fallback);
+    }, true);
+
+    function renderProjects(list) {
+      grid.setAttribute("aria-busy", "false");
+      countEl.textContent = list.length;
+
+      if (!list.length) {
+        grid.innerHTML = `
+          <div class="state-box">
+            <p>No projects match "<strong>${esc(searchInput.value.trim())}</strong>".</p>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map((p, i) => {
+        const initial = esc((p.name || "?").trim().charAt(0).toUpperCase() || "?");
+        const host = esc(getHost(p.url));
+        const about = p.about && p.about.trim()
+          ? `<p class="project-about">${esc(p.about)}</p>`
+          : "";
+
+        return `
+          <a class="project-card" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" style="animation-delay:${Math.min(i * 35, 280)}ms">
+            <div class="card-top">
+              <div class="icon-frame">
+                <img
+                  src="${esc(p.image)}"
+                  alt="${esc(p.name)} icon"
+                  data-initial="${initial}"
+                  loading="lazy"
+                  width="40"
+                  height="40"
+                />
+              </div>
+              <span class="ext-arrow" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17 17 7"></path>
+                  <path d="M7 7h10v10"></path>
+                </svg>
+              </span>
+            </div>
+            <h3>${esc(p.name)}</h3>
+            ${about}
+            <div class="card-foot">
+              <span>${host}</span>
+              <span class="open-label">Open &rarr;</span>
+            </div>
+          </a>`;
+      }).join("");
+    }
+
+    async function loadProjects() {
+      grid.setAttribute("aria-busy", "true");
+      try {
+        const res = await fetch(DATA_URL, { cache: "no-cache" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        projects = Array.isArray(data) ? data : [];
+        renderProjects(projects);
+      } catch {
+        grid.setAttribute("aria-busy", "false");
+        countEl.textContent = "0";
+        grid.innerHTML = `
+          <div class="state-box">
+            <p>Could not load projects from <code>index.json</code>.</p>
+            <button class="retry-btn" type="button" onclick="loadProjects()">Retry</button>
+          </div>`;
+      }
+    }
+
+    // Live search & "/" keyboard shortcut
+    searchInput.addEventListener("input", (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      renderProjects(
+        projects.filter((p) => `${p.name} ${p.about || ""} ${p.url || ""}`.toLowerCase().includes(q))
+      );
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "/" && document.activeElement !== searchInput && !e.metaKey && !e.ctrlKey) {
+        e.preventDefault();
+        searchInput.focus();
+      }
+    });
+
+    // Theme toggle with persistence
+    const root = document.documentElement;
+    const themeIcon = document.getElementById("theme-icon");
+    const sunSvg = '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>';
+    const moonSvg = '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>';
+
+    function syncThemeIcon(theme) {
+      themeIcon.innerHTML = theme === "dark" ? sunSvg : moonSvg;
+    }
+
+    function setTheme(theme) {
+      root.dataset.theme = theme;
+      syncThemeIcon(theme);
+      try { localStorage.setItem("asbros-theme", theme); } catch {}
+    }
+
+    syncThemeIcon(root.dataset.theme);
+
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+      setTheme(root.dataset.theme === "light" ? "dark" : "light");
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    loadProjects();
+  </script>
 </body>
 </html>
