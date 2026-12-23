@@ -6,16 +6,28 @@
      "url": "https://asbros.github.io/ascineplex/"
   },
   {
-     "name": "MUSIC",
+     "name": "Streamify",
      "image": "https://i.imgur.com/p081OXx.png",
      "about": "",
      "url": "https://asbros.github.io/streamify/"
+  },
+  {
+     "name": "AS UTUBE",
+     "image": "https://yt3.googleusercontent.com/g-PA0ZTYSyM0idQ7OfUvy3uY68oqaKf5FD3BjrIY9qo6FUHNILLsaihu8TQdAYmYOvPolOfR1xA=s900-c-k-c0x00ffffff-no-rj",
+     "about": "",
+     "url": "https://asbros.github.io/asutube/"
   },
   {
      "name": "CODE EDITOR",
      "image": "https://i.imgur.com/bS64QVE.png",
      "about": "",
      "url": "https://asbros.github.io/aseditor/"
+  },
+  {
+     "name": "AS SHOP",
+     "image": "https://i.postimg.cc/FzqghVQ0/download.png",
+     "about": "",
+     "url": "https://asbros.github.io/shopui/"
   },
   {
      "name": "GAMES",
